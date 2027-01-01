@@ -1,0 +1,288 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BatchProof local preview",
+    "version": "0.1.0",
+    "description": "Deterministic reconciliation of supplied flat records. No live billing, no external data verification."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8077",
+      "description": "Local demo only"
+    }
+  ],
+  "paths": {
+    "/v1/reconcile": {
+      "post": {
+        "operationId": "batchproofReconcile",
+        "summary": "Compare two sets of records by key and decimal checks",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "source",
+                  "target",
+                  "keys"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "type": "array",
+                    "maxItems": 1000,
+                    "items": {
+                      "type": "object",
+                      "maxProperties": 40,
+                      "additionalProperties": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 4096
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "target": {
+                    "type": "array",
+                    "maxItems": 1000,
+                    "items": {
+                      "type": "object",
+                      "maxProperties": 40,
+                      "additionalProperties": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 4096
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "keys": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
+                  "required": {
+                    "type": "array",
+                    "maxItems": 20,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
+                  "measures": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "field"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "field": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "absolute_tolerance": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?(?:0|[1-9][0-9]{0,29})(?:\\.[0-9]{1,18})?$"
+                            },
+                            {
+                              "type": "integer"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "source": [
+                  {
+                    "id": "A01",
+                    "units": "10.25"
+                  },
+                  {
+                    "id": "A02",
+                    "units": "5.50"
+                  },
+                  {
+                    "id": "A03",
+                    "units": "2.25"
+                  }
+                ],
+                "target": [
+                  {
+                    "id": "A01",
+                    "units": "10.25"
+                  },
+                  {
+                    "id": "A02",
+                    "units": "5.40"
+                  },
+                  {
+                    "id": "A04",
+                    "units": "2.25"
+                  }
+                ],
+                "keys": [
+                  "id"
+                ],
+                "required": [],
+                "measures": [
+                  {
+                    "field": "units",
+                    "absolute_tolerance": "0.00"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Report, including pass or fail verdict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "version",
+                    "verdict",
+                    "counts",
+                    "issue_counts",
+                    "issues",
+                    "totals"
+                  ],
+                  "properties": {
+                    "verdict": {
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "version": "0.1.0",
+                  "verdict": "fail",
+                  "scope": "supplied_rows_only",
+                  "source_sha256": "dbd5b6c57dab910139043cd2362c92605b2527d097f0979559ee15f94326df6d",
+                  "target_sha256": "fc566e5329e5d7a9622dff2e8084692b68bc629f88b78a13fc3abf407bce2494",
+                  "rules_sha256": "653f52428a0f955e4f8b17548a5f0879746ba1782883088841e39d707237b7fd",
+                  "counts": {
+                    "source_rows": 3,
+                    "target_rows": 3,
+                    "source_unique_keys": 3,
+                    "target_unique_keys": 3,
+                    "matched_keys": 2,
+                    "compared_unique_valid_keys": 2,
+                    "source_only_keys": 1,
+                    "target_only_keys": 1,
+                    "source_duplicate_rows": 0,
+                    "target_duplicate_rows": 0,
+                    "source_invalid_rows": 0,
+                    "target_invalid_rows": 0
+                  },
+                  "totals": {
+                    "units": {
+                      "status": "mismatch",
+                      "source": "18",
+                      "target": "17.9",
+                      "delta_target_minus_source": "-0.1",
+                      "absolute_tolerance": "0"
+                    }
+                  },
+                  "issue_counts": {
+                    "MEASURE_MISMATCH": 1,
+                    "MISSING_IN_TARGET": 1,
+                    "TOTAL_MISMATCH": 1,
+                    "UNEXPECTED_IN_TARGET": 1
+                  },
+                  "issues": [
+                    {
+                      "code": "MEASURE_MISMATCH",
+                      "table": "source",
+                      "row": 2,
+                      "field": "units",
+                      "other_row": 2
+                    },
+                    {
+                      "code": "MISSING_IN_TARGET",
+                      "table": "source",
+                      "row": 3
+                    },
+                    {
+                      "code": "UNEXPECTED_IN_TARGET",
+                      "table": "target",
+                      "row": 3
+                    },
+                    {
+                      "code": "TOTAL_MISMATCH",
+                      "field": "units"
+                    }
+                  ],
+                  "issue_total": 4,
+                  "issues_truncated": false,
+                  "limitations": [
+                    "Checks only supplied data and declared rules, not real-world truth.",
+                    "Measure fields use exact base-10 arithmetic; tolerance applies separately to each row and aggregate.",
+                    "Duplicate or invalid key rows are not compared as unique pairs; sums include all valid numeric cells.",
+                    "No source rows, raw keys, or cell values are echoed in issue records. Aggregate values and hashes are returned."
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "411": {
+            "description": "Length required"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "415": {
+            "description": "Unsupported media type"
+          }
+        }
+      }
+    }
+  }
+}

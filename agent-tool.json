@@ -1,0 +1,12 @@
+{
+  "name": "batchproof_reconcile",
+  "version": "0.1.0",
+  "description": "Compare two supplied flat JSON tables by explicit keys. Detect missing, unexpected and duplicate keys, required fields, per-record decimal mismatches and aggregate discrepancies. Return deterministic machine-readable issue counts and input fingerprints.",
+  "status": "local_preview_only",
+  "endpoint": "http://127.0.0.1:8077/v1/reconcile",
+  "method": "POST",
+  "schema": "openapi.json",
+  "payment": {"enabled": false, "currency": null, "price": null},
+  "data_handling": "No network calls; no persistent storage by this local preview. Do not send confidential inputs to unapproved hosted services.",
+  "limitations": ["Does not certify external truth or financial correctness; checks provided inputs and explicit rules only.", "Not an official MCP or x402 registry manifest."]
+}

@@ -1,0 +1,7 @@
+{
+  "source": [{"id":"A01","units":"10.25"},{"id":"A02","units":"5.50"},{"id":"A03","units":"2.25"}],
+  "target": [{"id":"A01","units":"10.25"},{"id":"A02","units":"5.40"},{"id":"A04","units":"2.25"}],
+  "keys":["id"],
+  "required":[],
+  "measures":[{"field":"units","absolute_tolerance":"0.00"}]
+}

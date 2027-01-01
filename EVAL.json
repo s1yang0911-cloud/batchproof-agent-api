@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "mode": "synthetic_local_evaluation",
+  "external_api_calls": 0,
+  "payments_attempted": 0,
+  "external_provider_charge": "0",
+  "checks": {
+    "billing_disabled": true,
+    "local_endpoint": true,
+    "api_contract": true,
+    "clean_passes": true,
+    "sample_matches_expected": true,
+    "deterministic": true
+  },
+  "issue_counts": {
+    "MEASURE_MISMATCH": 1,
+    "MISSING_IN_TARGET": 1,
+    "TOTAL_MISMATCH": 1,
+    "UNEXPECTED_IN_TARGET": 1
+  },
+  "sample_local_compute_ms": 0.259,
+  "decision": "eligible_for_local_evaluation",
+  "limitations": "One synthetic evaluation; no actual buyer, runtime cost estimate, sale or demand measurement."
+}

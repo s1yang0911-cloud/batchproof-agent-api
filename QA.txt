@@ -1,0 +1,37 @@
+test_boolean_key_invalid (test_batchproof.CoreTests.test_boolean_key_invalid) ... ok
+test_clean_exact_decimal (test_batchproof.CoreTests.test_clean_exact_decimal) ... ok
+test_determinism (test_batchproof.CoreTests.test_determinism) ... ok
+test_duplicate_json_fields (test_batchproof.CoreTests.test_duplicate_json_fields) ... ok
+test_duplicate_key (test_batchproof.CoreTests.test_duplicate_key) ... ok
+test_empty (test_batchproof.CoreTests.test_empty) ... ok
+test_float_rejected (test_batchproof.CoreTests.test_float_rejected) ... ok
+test_integer_vs_string_key (test_batchproof.CoreTests.test_integer_vs_string_key) ... ok
+test_large_integer_rejected (test_batchproof.CoreTests.test_large_integer_rejected) ... ok
+test_missing_extra (test_batchproof.CoreTests.test_missing_extra) ... ok
+test_missing_measure (test_batchproof.CoreTests.test_missing_measure) ... ok
+test_multiple_key_fields (test_batchproof.CoreTests.test_multiple_key_fields) ... ok
+test_no_raw_key_echo (test_batchproof.CoreTests.test_no_raw_key_echo) ... ok
+test_nonfinite (test_batchproof.CoreTests.test_nonfinite) ... ok
+test_offsetting_errors (test_batchproof.CoreTests.test_offsetting_errors) ... ok
+test_precision (test_batchproof.CoreTests.test_precision) ... ok
+test_reordered_keys (test_batchproof.CoreTests.test_reordered_keys) ... ok
+test_required_field (test_batchproof.CoreTests.test_required_field) ... ok
+test_row_limit (test_batchproof.CoreTests.test_row_limit) ... ok
+test_rules_hash (test_batchproof.CoreTests.test_rules_hash) ... ok
+test_schema_validation (test_batchproof.CoreTests.test_schema_validation) ... ok
+test_tolerance_row_and_aggregate (test_batchproof.CoreTests.test_tolerance_row_and_aggregate) ... ok
+test_total_mismatch (test_batchproof.CoreTests.test_total_mismatch) ... ok
+test_truncation (test_batchproof.CoreTests.test_truncation) ... ok
+test_unsafe_nested_rejected (test_batchproof.CoreTests.test_unsafe_nested_rejected) ... ok
+test_agent_manifest (test_batchproof.HttpTests.test_agent_manifest) ... ok
+test_bad_json (test_batchproof.HttpTests.test_bad_json) ... ok
+test_health (test_batchproof.HttpTests.test_health) ... ok
+test_local_api (test_batchproof.HttpTests.test_local_api) ... ok
+test_mime (test_batchproof.HttpTests.test_mime) ... ok
+test_no_payment_endpoint (test_batchproof.HttpTests.test_no_payment_endpoint) ... ok
+test_openapi (test_batchproof.HttpTests.test_openapi) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.061s
+
+OK
